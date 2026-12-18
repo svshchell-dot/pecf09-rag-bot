@@ -26,7 +26,7 @@ class RAGAssistant:
         self, 
         embedding_store,
         api_key: Optional[str] = None,
-        model: str = "gpt-3.5-turbo",
+        model: str = "gpt-4o-mini",
         temperature: float = 0.7
     ):
         """
@@ -44,7 +44,7 @@ class RAGAssistant:
         
         # Инициализируем клиент OpenAI
         # API ключ берется из параметра или переменной окружения OPENAI_API_KEY
-        self.client = OpenAI(api_key=api_key or os.getenv("OPENAI_API_KEY"))
+        self.client = OpenAI(api_key=api_key or os.getenv("OPENAI_API_KEY"), base_url=os.getenv("OPENAI_BASE_URL", "https://api.proxyapi.ru/v1"))
         
         print(f"✓ RAG-ассистент инициализирован (модель: {model})")
     

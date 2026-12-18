@@ -50,7 +50,7 @@ class EmbeddingStore:
         
         # Инициализируем клиент OpenAI для создания эмбеддингов
         # API ключ берется из параметра или переменной окружения OPENAI_API_KEY
-        self.openai_client = OpenAI(api_key=api_key or os.getenv("OPENAI_API_KEY"))
+        self.openai_client = OpenAI(api_key=api_key or os.getenv("OPENAI_API_KEY"), base_url=os.getenv("OPENAI_BASE_URL", "https://api.proxyapi.ru/v1"))
         self.embedding_model = embedding_model
         
         print(f"Модель эмбеддингов: {embedding_model} (OpenAI API)")

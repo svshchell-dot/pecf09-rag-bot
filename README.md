@@ -323,3 +323,49 @@ embedding_store = EmbeddingStore(
 
 **Приятного обучения! 🚀**
 
+
+## 📊 Логирование и метрики
+
+Проект оснащён системой логирования взаимодействий в SQLite (`logs.db`).
+Каждый запрос пользователя и ответ ассистента фиксируются в таблице `logs`:
+- `timestamp` — время запроса;
+- `user_id`, `username` — данные пользователя Telegram (или `console` для CLI);
+- `source` — `console` / `telegram`;
+- `query`, `response` — текст вопроса и ответа;
+- `from_cache` — 0/1 (ответ взят из кеша);
+- `response_time_ms` — время ответа в миллисекундах.
+
+### Просмотр логов
+
+```bash
+sqlite3 logs.db "SELECT id, timestamp, source, user_id, substr(query,1,40), response_time_ms, from_cache FROM logs ORDER BY id DESC LIMIT 10;"
+```
+
+### Статистика и экспорт
+
+В Telegram-боте: команды `/stats` (статистика) и `/logs` (CSV-файл).
+Из Python:
+
+```python
+from db_logger import DatabaseLogger
+logger = DatabaseLogger("logs.db")
+print(logger.get_stats())
+logger.export_to_csv("logs_export.csv")
+```
+
+### Запуск на сервере (systemd)
+
+Сервис `pecf09-bot.service`:
+```bash
+systemctl status pecf09-bot --no-pager
+journalctl -u pecf09-bot -n 30 --no-pager
+```
+
+### Конфигурация (`.env`)
+
+```env
+OPENAI_API_KEY=...
+OPENAI_BASE_URL=https://api.proxyapi.ru/v1
+TELEGRAM_BOT_TOKEN=...
+```
+```
